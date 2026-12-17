@@ -27,10 +27,6 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Accept Android SDK licenses
-        run: |
-          printf 'y\n%.0s' {1..200} | sdkmanager --licenses > /dev/null
-
       - name: Install Node dependencies and Capacitor Android
         run: |
           if [ ! -f "package.json" ]; then
