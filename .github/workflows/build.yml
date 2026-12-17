@@ -29,8 +29,7 @@ jobs:
 
       - name: Accept Android SDK licenses
         run: |
-          set -o pipefail
-          (while sleep 0.2; do echo "y"; done) | sdkmanager --licenses > /dev/null || true
+          printf 'y\n%.0s' {1..200} | sdkmanager --licenses > /dev/null
 
       - name: Install Node dependencies and Capacitor Android
         run: |
