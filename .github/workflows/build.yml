@@ -27,12 +27,15 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses || true
+
       - name: Install Node dependencies and Capacitor Android
         run: |
-          npm install
           if [ ! -f "package.json" ]; then
             npm init -y
           fi
+          npm install
           npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
           mkdir -p www
           if [ -f "index.html" ]; then
